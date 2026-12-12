@@ -352,7 +352,7 @@ jobs:
   test-windows:
     name: Windows IL2CPP Player and production startup
     needs: build-player
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 60
     defaults:
       run:
