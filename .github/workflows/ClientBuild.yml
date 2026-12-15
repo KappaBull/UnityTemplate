@@ -66,13 +66,9 @@ jobs:
             Library-${{ runner.os }}-Tests-
             Library-${{ runner.os }}-
 
-      - name: Install Unity CLI
+      - name: Install macOS Unity Editor
         shell: bash
-        run: |
-          set -euo pipefail
-          curl -fsSL https://unity.com/install.sh | UNITY_CLI_CHANNEL=beta bash
-          echo "$HOME/.unity/bin" >> "$GITHUB_PATH"
-          "$HOME/.unity/bin/unity" --version
+        run: bash .github/scripts/install-macos-unity.sh mac-il2cpp
 
       - name: Install GameCI CLI
         id: gameci
@@ -219,10 +215,13 @@ jobs:
       matrix:
         include:
           - targetPlatform: StandaloneOSX
+            unityModule: mac-il2cpp
             checkName: Build and smoke test StandaloneOSX
           - targetPlatform: Android
+            unityModule: android
             checkName: Build Android package (no device tests)
           - targetPlatform: iOS
+            unityModule: ios
             checkName: Export iOS Xcode project (no device tests)
     steps:
       - name: Checkout repository
@@ -237,6 +236,12 @@ jobs:
           key: Library-${{ runner.os }}-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: |
             Library-${{ runner.os }}-${{ matrix.targetPlatform }}-
+
+      - name: Install macOS Unity Editor
+        shell: bash
+        env:
+          UNITY_MODULE: ${{ matrix.unityModule }}
+        run: bash .github/scripts/install-macos-unity.sh "$UNITY_MODULE"
 
       - name: Build project with Production scheme
         uses: game-ci/unity-builder@v6.0.0
