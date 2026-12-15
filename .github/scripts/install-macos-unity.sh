@@ -15,7 +15,9 @@ mkdir -p "$install_root"
 "$unity" install-path --set "$install_root"
 "$unity" install "$version" --module "$module" --child-modules --yes --accept-eula --non-interactive
 
-if [[ ! -x "$install_root/$version/Unity.app/Contents/MacOS/Unity" ]]; then
+editor="$install_root/$version/Unity.app/Contents/MacOS/Unity"
+if [[ ! -x "$editor" ]]; then
   echo "::error::Unity Editor $version was not installed at the path required by GameCI"
   exit 1
 fi
+echo "UNITY_EDITOR_EXECUTABLE=$editor" >> "$GITHUB_ENV"

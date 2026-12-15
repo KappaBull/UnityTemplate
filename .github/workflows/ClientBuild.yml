@@ -142,14 +142,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          unity_version="$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt | tr -d '\r')"
-          editor_root="$(unity editors path "$unity_version" --quiet --no-banner)"
-          editor="$editor_root/Unity.app/Contents/MacOS/Unity"
-          if [[ ! -x "$editor" ]]; then
-            echo "::error::Unity Editor executable was not found"
-            exit 1
-          fi
-          "$editor" -batchmode -projectPath "$GITHUB_WORKSPACE" \
+          "$UNITY_EDITOR_EXECUTABLE" -batchmode -projectPath "$GITHUB_WORKSPACE" \
             -runTests -testPlatform StandaloneOSX \
             -testCategory ProductionPlayer -productionPlayerTests \
             -buildPlayerPath "$RUNNER_TEMP/ProductionPlayerTests" \
