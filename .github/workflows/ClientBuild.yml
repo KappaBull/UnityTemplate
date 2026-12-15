@@ -381,8 +381,11 @@ jobs:
           $version = (Select-String -Path ProjectSettings/ProjectVersion.txt -Pattern '^m_EditorVersion: (.+)$').Matches[0].Groups[1].Value.Trim()
           & $unity install $version --module windows-il2cpp --yes --accept-eula --non-interactive
           if ($LASTEXITCODE -ne 0) { throw 'Unity Editor installation failed' }
-          $editorRoot = (& $unity editors path $version --quiet --no-banner | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $editorRoot 'Editor/Unity.exe'))) {
+          $editorJson = & $unity editors path $version --format json --quiet --no-banner
+          if ($LASTEXITCODE -ne 0) { throw 'Unity CLI could not resolve the Windows Editor path' }
+          $editor = $editorJson | ConvertFrom-Json
+          $editorRoot = $editor.data.path
+          if (-not $editor.success -or -not $editorRoot -or -not (Test-Path -LiteralPath (Join-Path $editorRoot 'Editor/Unity.exe') -PathType Leaf)) {
             throw 'Windows Unity Editor was not found'
           }
           "UNITY_PATH=$editorRoot" >> $env:GITHUB_ENV
