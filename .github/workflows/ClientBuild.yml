@@ -36,7 +36,7 @@ jobs:
       - name: Install Actions Lock
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh extension install github/gh-actions-lock --pin v0.4.1
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
 
       - name: Test GitHub App setup
         run: node --test .github/scripts/setup-renovate.test.mjs
