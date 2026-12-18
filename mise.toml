@@ -1,5 +1,5 @@
 [tools]
-node = "24.22.3"
+node = "24.24.0"
 
 [tasks."renovate:setup"]
 description = "Create a Renovate GitHub App, register its credentials, and enable vulnerability alerts (requires authenticated gh)"
